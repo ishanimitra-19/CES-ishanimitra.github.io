@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 4: Tangible Data | Ishani Mitra</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔌</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=Syne:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F1F8; --ink: #1F152B; --muted: #675C76; --rule: #D8D0E4;
+    --mask: #43257A; --gold: #C79A2B; --link: #43257A; --codebg: #1B1426; --codeink: #EDE6F7;
+    --display: "Syne", "Trebuchet MS", "Segoe UI", sans-serif;
+    --body: "Karla", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #150E1F; --ink: #EEE9F5; --muted: #A69BB7; --rule: #342849; --link: #C6ACF7; --codebg: #0E0916; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.0625rem; line-height: 1.6; }
+  a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 1.5px; }
+  a:hover { text-decoration-thickness: 3px; }
+  .wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.5rem; }
+  .back { display: inline-block; margin: 2rem 0 0; font-weight: 700; }
+  header { padding: 1.5rem 0 2.5rem; border-bottom: 1.5px solid var(--rule); }
+  .kicker { color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.85rem; }
+  h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1; letter-spacing: -0.03em; margin: 0 0 1rem; }
+  .meta { color: var(--muted); margin: 0; }
+  .meta a { font-weight: 700; }
+  h2 { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 3vw, 1.9rem); letter-spacing: -0.02em; line-height: 1.15; margin: 3rem 0 0.75rem; }
+  p { margin: 0 0 1.1rem; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.93em; background: rgba(67,37,122,0.08); padding: 0.1em 0.35em; border-radius: 4px; }
+  pre { background: var(--codebg); color: var(--codeink); padding: 1rem 1.1rem; border-radius: 10px; overflow-x: auto; font-size: 0.86rem; line-height: 1.5; margin: 0 0 1.4rem; }
+  pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+  figure { margin: 2rem 0; }
+  figure img, figure video { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 18px 36px -22px rgba(44,23,84,0.5); background: #000; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .pair img, .pair video { aspect-ratio: 3 / 4; object-fit: cover; }
+  .tall { max-width: 24rem; margin-left: auto; margin-right: auto; }
+  figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 0.6rem; line-height: 1.4; }
+  footer { border-top: 1.5px solid var(--rule); margin-top: 3.5rem; padding: 1.75rem 0 3rem; color: var(--muted); font-size: 0.95rem; }
+  .pair figcaption, .trio figcaption { grid-column: 1 / -1; margin-top: 0; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .trio img, .trio video { aspect-ratio: 3 / 4; object-fit: cover; }
+  @media (max-width: 560px) { .pair, .trio { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← All projects</a>
+
+  <header>
+    <p class="kicker">Module 4</p>
+    <h1>Tangible Data: Ambient Stock Market Gauge</h1>
+    <p class="meta">Ishani Mitra · Creative Embedded Systems, Fall 2026 · <a id="repo-link" href="#">GitHub repo</a></p>
+  </header>
+
+  <main>
+    <h2>Artistic Inspiration / Vision</h2>
+    <p>I used to be really obsessed with trading and the markets. While my passions are more in computers now, I still care about trading, but more as a hobby. This project was a fun way to incorporate trading into computers and engineering. I was inspired by the Wall Street ticker tape, which shows you live pricing of stocks. Since I obviously can't have ticker tape in my room, I wanted to make an ambient stock market gauge.</p>
+
+    <figure>
+      <img src="media/m4_photo1.jpg" alt="The gauge on a desk between an iPad showing the SPY chart and a laptop showing images of stock ticker tape" loading="lazy">
+      <figcaption>The gauge next to the SPY chart and the ticker tape that inspired it.</figcaption>
+    </figure>
+
+    <h2>Design Decisions</h2>
+    <p>Building the software that displays on the TTGO display was pretty smooth. I used a free stock market API from Finnhub that pulls live S&amp;P 500 prices, and connected the code to Wi-Fi. I decided to use my iPhone's personal hotspot for this, instead of a local, vicinity-based Wi-Fi. That way, regardless of whether I was building in my bedroom, in the library, the makerspace, or the classroom, the Wi-Fi keys wouldn't have to be constantly adjusted, since I always have my phone on me. This was a pretty important design decision, because it saved a lot of the hassle of constantly having to change the Wi-Fi code.</p>
+
+    <figure class="tall">
+      <img src="media/m4_photo2.jpg" alt="The TTGO display showing SPY at -0.22 percent, marked LIVE, above the BEAR/BULL dial" loading="lazy">
+      <figcaption>The display pulling the live SPY price over my phone's hotspot.</figcaption>
+    </figure>
+
+    <h2>Technical Implementation</h2>
+    <p>So once everything was printed and the software was bug-free, I went about assembling it. This was when I ran into the most issues. I had attached the jumpers from the servo straight into 3 of the headers, starting from G and 5V. This was really bad, because I ran the program and all of a sudden I smelled something weird. I looked down and smoke was coming out of the headers and jumpers. I realized I needed three separate male-female jumpers, and connected them from the servo wires to the headers: brown to G, red to 5V, and orange to pin 32.</p>
+
+    <figure class="pair">
+      <img src="media/m4_photo5.jpg" alt="The board in its stand with a wisp of smoke rising near the headers" loading="lazy">
+      <video src="media/m4_video3.mp4" autoplay loop muted playsinline></video>
+      <figcaption>Smoke coming out of the headers and jumpers.</figcaption>
+    </figure>
+
+    <figure class="pair">
+      <img src="media/m4_photo4.jpg" alt="Three separate male-female jumpers plugged into the board's header pins" loading="lazy">
+      <img src="media/m4_photo3.jpg" alt="The gauge rewired, with brown, red, and orange servo wires running to the headers through jumpers" loading="lazy">
+      <figcaption>The fix: three separate male-female jumpers from the servo wires to the headers.</figcaption>
+    </figure>
+
+    <p>After a few compilations, I had a working dial and screen. I hit one minor bug, where as the percentage of the SPY increased, the dial moved to "BEAR," which is the exact opposite sentiment. BEARISH indicates a pessimistic outlook on a stock, while an optimistic stock move is called being "BULLISH," so I changed the line below from false to true. After compiling again, the dial moved in the correct directions, with the percentage increasing corresponding to the dial moving toward Bullish, and the percentage decreasing moving it toward Bearish.</p>
+<pre><code>const bool SERVO_REVERSED = true;</code></pre>
+
+    <figure class="pair">
+      <video src="media/m4_video2.mp4" autoplay loop muted playsinline></video>
+      <video src="media/m4_video1.mp4" autoplay loop muted playsinline controls></video>
+      <figcaption>Left: the bug, with the dial moving toward BEAR as the percentage goes up. Right: after the fix, the dial follows the percentage in the correct direction.</figcaption>
+    </figure>
+
+    <h2>AI Use</h2>
+    <p>I used Claude Fable 5.2 to debug and help me when the ESP32 started smoking. Claude did give me incorrect information during this part, where it was convinced that the smoke had shorted the circuits and that I needed a new board. I knew that it was wrong because the blue light was still turning on. I had broken my last ESP32 by soldering it in a way that shorted the board's circuits, and this resulted in the blue light not turning on at all. Because of this prior experience, I knew Claude was wrong when it told me that mine was completely broken.</p>
+
+    <h2>3D Printing</h2>
+    <p>This was my first time 3D printing, so I got to learn how to build the STL files and use the MakerBot printer. Printing the stand took about an hour, while the dial plate and candlestick dial only took 10 minutes. I learned from Norah, the lab assistant, that the higher the infill density, the stronger the piece would be, but it takes more time to print.</p>
+
+    <figure class="trio">
+      <img src="media/m4_photo8.jpg" alt="The stand in the slicer preview, estimated at 56 minutes" loading="lazy">
+      <video src="media/m4_video4.mp4" autoplay loop muted playsinline></video>
+      <img src="media/m4_photo6.jpg" alt="The finished 3D printed stand on the cutting mat" loading="lazy">
+      <figcaption>The stand in the slicer, on the printer, and finished.</figcaption>
+    </figure>
+
+    <p>Building the CAD files itself wasn't too difficult, since I was able to use the class stand's measurements to create an accurate and fitting design. This was another artistic design choice: I chose to use a candlestick as the shape of the dial. It unfortunately turned out looking like a middle finger, but it is really a candlestick. The dial plate was a half-circle with tick marks and BEAR/BULL cut 0.6 mm into the face, an oval opening for the shaft, and two walls on the back spaced to grip the column of the stand. Using CadQuery and a Python CAD library, I created the design. Every dimension is a named parameter in the script, so changing those numbers is what reshaped the parts. The servo horn is 8.5 mm wide and 25 mm long, and the upper wick is the pointer. On the back is a circular holder to press into the stand. This ended up being a little bit tight. I thought it wouldn't fit, but after pushing it in a little, it operated well. I was going to hot glue it, but I was scared that the dial would be stuck and not be able to turn. The dial plate is the stand modification, which attached with no glue or screws. I printed both parts face down, so it needed minimal supports.</p>
+
+    <figure>
+      <img src="media/m4_photo7.jpg" alt="Design diagram labeling the ESP32 display, USB-C power, custom servo horn, dial plate, SG90 servo, and 3D printed stand" loading="lazy" style="background:#fff">
+      <figcaption>The design: display on top, with the dial plate and custom servo horn added to the class stand.</figcaption>
+    </figure>
+  </main>
+
+  <footer>
+    <a href="index.html">← Back to all projects</a>
+  </footer>
+</div>
+
+<script>
+  // Paste your Module 4 GitHub repo URL between the quotes.
+  const REPO = "";
+  const r = document.getElementById("repo-link");
+  if (REPO) r.href = REPO; else r.remove();
+</script>
+</body>
+</html>
