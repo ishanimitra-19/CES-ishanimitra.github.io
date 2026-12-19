@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Final Project: DJ Mixing Board | Ishani Mitra</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔌</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karla:ital,wght@0,400;0,500;0,700;1,400&family=Syne:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F1F8; --ink: #1F152B; --muted: #675C76; --rule: #D8D0E4;
+    --mask: #43257A; --gold: #C79A2B; --link: #43257A; --codebg: #1B1426; --codeink: #EDE6F7;
+    --display: "Syne", "Trebuchet MS", "Segoe UI", sans-serif;
+    --body: "Karla", "Helvetica Neue", Arial, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #150E1F; --ink: #EEE9F5; --muted: #A69BB7; --rule: #342849; --link: #C6ACF7; --codebg: #0E0916; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 1.0625rem; line-height: 1.6; }
+  a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 1.5px; }
+  a:hover { text-decoration-thickness: 3px; }
+  .wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.5rem; }
+  .back { display: inline-block; margin: 2rem 0 0; font-weight: 700; }
+  header { padding: 1.5rem 0 2.5rem; border-bottom: 1.5px solid var(--rule); }
+  .kicker { color: var(--muted); margin: 0 0 0.5rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.85rem; }
+  h1 { font-family: var(--display); font-weight: 800; font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1; letter-spacing: -0.03em; margin: 0 0 1rem; }
+  .meta { color: var(--muted); margin: 0; }
+  .meta a { font-weight: 700; }
+  h2 { font-family: var(--display); font-weight: 600; font-size: clamp(1.5rem, 3vw, 1.9rem); letter-spacing: -0.02em; line-height: 1.15; margin: 3rem 0 0.75rem; }
+  p { margin: 0 0 1.1rem; }
+  code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.93em; background: rgba(67,37,122,0.08); padding: 0.1em 0.35em; border-radius: 4px; }
+  pre { background: var(--codebg); color: var(--codeink); padding: 1rem 1.1rem; border-radius: 10px; overflow-x: auto; font-size: 0.86rem; line-height: 1.5; margin: 0 0 1.4rem; }
+  pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+  figure { margin: 2rem 0; }
+  figure img, figure video { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 18px 36px -22px rgba(44,23,84,0.5); background: #000; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .pair img, .pair video { aspect-ratio: 3 / 4; object-fit: cover; }
+  .tall { max-width: 24rem; margin-left: auto; margin-right: auto; }
+  figcaption { color: var(--muted); font-size: 0.92rem; margin-top: 0.6rem; line-height: 1.4; }
+  footer { border-top: 1.5px solid var(--rule); margin-top: 3.5rem; padding: 1.75rem 0 3rem; color: var(--muted); font-size: 0.95rem; }
+  .pair figcaption, .trio figcaption { grid-column: 1 / -1; margin-top: 0; }
+  .pair.wide img, .pair.wide video { aspect-ratio: 4 / 3; }
+  .songs { margin: 0 0 1.4rem; padding-left: 1.2rem; columns: 2; column-gap: 2rem; }
+  .songs li { break-inside: avoid; margin-bottom: 0.2rem; }
+  .mixes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0; }
+  .mixes figure { margin: 0; }
+  .mixes video { aspect-ratio: 1 / 1; object-fit: cover; }
+  .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .trio img, .trio video { aspect-ratio: 3 / 4; object-fit: cover; }
+  @media (max-width: 560px) { .pair, .trio, .mixes { grid-template-columns: 1fr; } .songs { columns: 1; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← All projects</a>
+
+  <header>
+    <p class="kicker">Final Project</p>
+    <h1>DJ Mixing Board</h1>
+    <p class="meta">Ishani Mitra · Creative Embedded Systems, Fall 2026 · <a id="repo-link" href="#">GitHub repo</a></p>
+  </header>
+
+  <main>
+    <h2>Artistic Inspiration / Vision</h2>
+    <p>I decided to build a DJ mixing board. These are normally $150 at the minimum, so building my own gave me a chance to try mixing songs without paying a lot of money. I love listening to remixes of songs, particularly when two songs of a similar BPM are blended together.</p>
+
+    <h2>Design Decisions</h2>
+    <p>Throughout building this, I had to make a ton of different adjustments given the amount of space and pins available on the ESP32. Originally, I planned on having five different buttons that adjusted the different sound effects. For example, you could mute it, or create a stutter, an echo, or a muffling. But I ended up having to switch down to three buttons, because I didn't have enough space on the breadboard to wire the ultrasonic sensor.</p>
+    <p>I also realized that I had to buy music for this. I originally was going to see if I could use a music API, but music costs money, so I had to basically buy MP3 versions of the songs that I wanted to use. I ended up picking about 11 songs that were my favorites and that I thought would sound really good together. The goal was to find songs that were in the range of 125 to 145 beats per minute. This ended up also being a little bit tricky, because some of the songs were not in this range, so I ended up having to run a program that stretched the songs so that they would fit within the beats per minute. This ended up being where I had to do the most debugging, because I was working straight in the terminal, and I ended up having two different terminal tabs open at once just to make sure that everything was working. Eventually I was able to stretch the songs, and I was able to get some of my favorite songs out. This was the list of songs:</p>
+    <ul class="songs">
+      <li>Stereo Love</li>
+      <li>What Is Love</li>
+      <li>On the Floor</li>
+      <li>Feel So Close</li>
+      <li>Gangnam Style</li>
+      <li>Lay All Your Love on Me</li>
+      <li>Gimme! Gimme! Gimme!</li>
+      <li>Can't Get You Out of My Head</li>
+      <li>Danza Kuduro</li>
+      <li>Baby</li>
+      <li>Uptown Girl</li>
+    </ul>
+    <p>I built a virtual deck first, where I could just play around with the different buttons and sounds to make sure that it sounded good. This was pretty helpful, because then when I was implementing the hardware, I knew that I was going about it the right way. I wasn't sure if I wanted to use a potentiometer as the crossfader, but it ended up just making more logical sense to use the joystick as a crossfade between songs. This was another design decision that I had to make. I was going to use the up and down controls of the joystick to allow you to select between songs. However, this just ended up being way too much, and programming the joystick took a lot of effort, because even the slightest movement in a different direction would cause the serial monitor's output to change. So what I ended up doing was adding two different buttons, a next button and a load button. The next button lets you look through the songs, and the load button lets you select that song and put it into the mixer.</p>
+
+    <h2>Technical Implementation</h2>
+    <p>Wiring the breadboard was probably the most difficult part. I'm realizing that my eyesight has just gotten a lot worse, and the holes of the breadboard are so tiny that it was just really hard to see. Eventually I did get everything wired up. The annoying part was that some of the wires kept breaking, specifically the male-to-female jumpers, and we also didn't have enough of them in the Design Center, so I was pretty much adjusting on the spot just to make sure that I had the right supplies. It was also really tough because the Design Center was pretty crowded with all the people in our class, and they had very limited hours because of reading week, and a lot of the staff had gone home. On top of that, there's only one soldering station. Originally I was going to solder the NeoPixel lights, but I ended up switching to the ultrasonic sensor because it didn't require any soldering.</p>
+
+    <figure class="tall">
+      <img src="media/fp_photo1.jpg" alt="Top-down view of the wired breadboard: five buttons, potentiometer, ultrasonic sensor, TTGO board, and joystick" loading="lazy">
+      <figcaption>Everything wired up: five buttons, the potentiometer, the ultrasonic sensor, the ESP32, and the joystick.</figcaption>
+    </figure>
+
+    <figure class="pair wide">
+      <img src="media/fp_photo2.jpg" alt="The bare breadboard build held up by a window" loading="lazy">
+      <video src="media/fp_clip1.mp4" autoplay loop muted playsinline></video>
+      <figcaption>The bare breadboard, before any casing.</figcaption>
+    </figure>
+
+    <p>Another thing I had to adjust was that I originally wanted to 3D print an encasing, but I spent so much time building the software and wiring the breadboard that I literally didn't have time to print anything on the 3D printers, because the Design Center had such limited hours. I actually tried a few different things. At first I tried taking cardboard and wrapping it around the breadboard, but it was really hard to get it perfectly aligned, and it didn't stick very easily. So I ended up opting for just going to Rite Aid, where I got some electrical tape, and I just wrapped the breadboard in electrical tape, aside from where the buttons are. Honestly, this didn't really fit the original aesthetic that I wanted, but I did have to adjust because of the limitation of time and access to a 3D printer, since a lot of other people were also trying to use a 3D printer.</p>
+
+    <figure class="pair wide">
+      <img src="media/fp_photo3.jpg" alt="The board wrapped in black electrical tape, with the buttons, sensor, and joystick left exposed" loading="lazy">
+      <video src="media/fp_clip2.mp4" autoplay loop muted playsinline></video>
+      <figcaption>The finished board, wrapped in electrical tape aside from where the buttons are.</figcaption>
+    </figure>
+
+    <h2>Ultrasonic Sensor</h2>
+    <p>Another interesting design element that I ended up changing was when I added the ultrasonic sensor. This ended up being the most fun part of the project, because you could literally move your hand and it would adjust the beat. So if you wanted to build a beat, you could, based off the distance of your hand, and then to drop the beat you would just drop your hand. It was so fun. It reminded me a lot of actually dancing, so it incorporated a much more fun movement part into the project, as opposed to just having the NeoPixel lights. I'm pretty happy that I did this, and I really love the way that it turned out. I had a lot of fun when I was playing around with this in my room. The potentiometer was also really fun to use as a beat style, so you could start it off on a really low beat and then slowly increase through four different settings as you turn the potentiometer.</p>
+
+    <div class="mixes">
+      <figure>
+        <video src="media/fp_mix3.mp4" poster="media/fp_mix3.jpg" controls playsinline preload="none"></video>
+        <figcaption>Stereo Love x On the Floor</figcaption>
+      </figure>
+      <figure>
+        <video src="media/fp_mix2.mp4" poster="media/fp_mix2.jpg" controls playsinline preload="none"></video>
+        <figcaption>Feel So Close x Gimme! Gimme! Gimme!</figcaption>
+      </figure>
+      <figure>
+        <video src="media/fp_mix1.mp4" poster="media/fp_mix1.jpg" controls playsinline preload="none"></video>
+        <figcaption>Feel So Close x Can't Get You Out of My Head</figcaption>
+      </figure>
+    </div>
+
+    <h2>AI Use</h2>
+    <p>I used Claude Opus 5.5 mostly for this project. Claude mostly helped me build the software elements. The wiring was pretty much entirely up to me, and I occasionally would ask Claude for some help. But the reality is that using AI to wire a breadboard is almost impossible, because it's something you're literally doing with your hands.</p>
+  </main>
+
+  <footer>
+    <a href="index.html">← Back to all projects</a>
+  </footer>
+</div>
+
+<script>
+  // Paste your Final Project GitHub repo URL between the quotes.
+  const REPO = "";
+  const r = document.getElementById("repo-link");
+  if (REPO) r.href = REPO; else r.remove();
+</script>
+</body>
+</html>
